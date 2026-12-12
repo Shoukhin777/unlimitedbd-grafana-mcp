@@ -1,0 +1,14 @@
+{
+  "/api/health": {
+    "version": "demo",
+    "database": "ok",
+    "commit": "synthetic-omitted"
+  },
+  "/api/search?type=dash-db&limit=1000&page=1": [
+    {
+      "title": "Demo dashboard",
+      "type": "dash-db",
+      "uid": "demo"
+    }
+  ]
+}

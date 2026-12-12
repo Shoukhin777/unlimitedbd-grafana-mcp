@@ -1,0 +1,18 @@
+# UnlimitedBD Grafana MCP
+
+> Provide a read-only local MCP interface for Grafana service health and a bounded dashboard inventory summary.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [MCP server](server.py)
+- [Core](core.py)
+- [Fixture](example-fixture.json)
+- [Core tests](test_core.py)
+- [Protocol tests](test_protocol.py)
+- [License](LICENSE)
+
+Inputs: Operator-selected Grafana root origin and optional read-only service-account token in GRAFANA_TOKEN, or a synthetic fixture.
+Outputs: Grafana version and database health, plus count of dashboard search entries in the first bounded page. Does not expose dashboard titles, queries or data sources.
+Limits: Uses Grafana legacy health and folder/dashboard search endpoints; these are deprecated in Grafana 13 and may be unavailable on later installations. Search returns at most 1000 visible dashboards, not a complete count if the page is full. No writes, queries against data sources, anonymous public deployment or arbitrary URLs. Live authentication and API compatibility are deployment-specific.

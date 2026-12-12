@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "name": "unlimitedbd-grafana-mcp",
+  "title": "UnlimitedBD Grafana MCP",
+  "summary": "Provide a read-only local MCP interface for Grafana service health and a bounded dashboard inventory summary.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+; MCP Python SDK 2.3.0",
+  "dependencies": [
+    "mcp==2.3.0"
+  ],
+  "interface": {
+    "kind": "mcp-stdio",
+    "example": "python server.py --fixture example-fixture.json",
+    "inputs": "Operator-selected Grafana root origin and optional read-only service-account token in GRAFANA_TOKEN, or a synthetic fixture.",
+    "outputs": "Grafana version and database health, plus count of dashboard search entries in the first bounded page. Does not expose dashboard titles, queries or data sources.",
+    "limitations": "Uses Grafana legacy health and folder/dashboard search endpoints; these are deprecated in Grafana 13 and may be unavailable on later installations. Search returns at most 1000 visible dashboards, not a complete count if the page is full. No writes, queries against data sources, anonymous public deployment or arbitrary URLs. Live authentication and API compatibility are deployment-specific.",
+    "tools": [
+      {
+        "name": "read_grafana_health",
+        "description": "Read service version and declared database health."
+      },
+      {
+        "name": "summarize_dashboard_page",
+        "description": "Count dashboard entries in a bounded search page."
+      }
+    ]
+  },
+  "source_files": [
+    "core.py",
+    "server.py"
+  ],
+  "test_files": [
+    "test_core.py",
+    "test_protocol.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "mcp",
+    "grafana",
+    "monitoring",
+    "dashboards",
+    "observability",
+    "rest-api",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source"
+  ],
+  "hashtags": [
+    "#Mcp",
+    "#Grafana",
+    "#Monitoring",
+    "#Dashboards",
+    "#Observability",
+    "#RestApi",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource"
+  ],
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "discovery_text": "Provide a read-only local MCP interface for Grafana service health and a bounded dashboard inventory summary. Inputs: Operator-selected Grafana root origin and optional read-only service-account token in GRAFANA_TOKEN, or a synthetic fixture. Outputs: Grafana version and database health, plus count of dashboard search entries in the first bounded page. Does not expose dashboard titles, queries or data sources. Limits: Uses Grafana legacy health and folder/dashboard search endpoints; these are deprecated in Grafana 13 and may be unavailable on later installations. Search returns at most 1000 visible dashboards, not a complete count if the page is full. No writes, queries against data sources, anonymous public deployment or arbitrary URLs. Live authentication and API compatibility are deployment-specific.",
+  "bundled_original_sources": [],
+  "metadata_format": "Custom discovery metadata; not execution authorization."
+}
